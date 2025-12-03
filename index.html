@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos básicos para codificación y diseño responsive -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Minds – Language Academy</title>
+
+    <!-- Estilos internos en CSS: paleta en tonos verdes, diseño limpio y responsive -->
+    <style>
+        /* -----------------------------------------
+           RESET BÁSICO Y ESTILOS GENERALES
+           ----------------------------------------- */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Variables con la paleta de color definida en el enunciado */
+            --primary: #16a34a;       /* Verde principal para botones y acentos */
+            --primary-light: #bbf7d0; /* Verde suave para fondos ligeros */
+            --bg-light: #f9fafb;      /* Gris muy claro para secciones alternas */
+            --text-main: #111827;     /* Gris muy oscuro para texto principal */
+            --border-soft: #e5e7eb;   /* Gris suave para bordes */
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text-main);
+        }
+
+        .container {
+            /* Contenedor central con ancho máximo */
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            /* Separación vertical estándar entre secciones */
+            padding: 3.5rem 0;
+        }
+
+        .section-header {
+            /* Cabecera común para secciones (título y subtítulo) */
+            text-align: center;
+            margin-bottom: 2.2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-header p {
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
+        /* Botón principal reutilizable */
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.9rem 1.8rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            transition: background 0.2s ease, transform 0.1s ease,
+                        box-shadow 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background: #15803d;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            padding: 0.8rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #ffffff;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #f3f4f6;
+            border-color: var(--primary);
+        }
+
+        /* -----------------------------------------
+           HEADER Y NAVEGACIÓN
+           ----------------------------------------- */
+
+        header {
+            /* Header fijo en la parte superior al hacer scroll */
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(209, 213, 219, 0.8);
+        }
+
+        .header-inner {
+            /* Distribución horizontal del logo y el menú */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+        }
+
+        .logo {
+            /* Contenedor del logo con imagen y texto */
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text span:first-child {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .logo-text span:last-child {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #6b7280;
+        }
+
+        /* Navegación en escritorio */
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        nav a {
+            position: relative;
+            padding-bottom: 0.2rem;
+        }
+
+        /* Subrayado animado al pasar el ratón por el menú */
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.2s ease-out;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Botón hamburguesa para móviles */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 22px;
+            height: 2px;
+            background: var(--text-main);
+        }
+
+        .nav-links {
+            transition: max-height 0.25s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                /* Menú desplegable en móviles */
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: #ffffff;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0.8rem 1.2rem 1rem;
+                border-bottom: 1px solid rgba(209, 213, 219, 0.9);
+                max-height: 0;
+                overflow: hidden;
+            }
+
+            nav ul.open {
+                max-height: 260px;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+        }
+
+        /* -----------------------------------------
+           SECCIÓN HERO / PORTADA
+           ----------------------------------------- */
+
+        .hero {
+            /* Fondo claro con leve diferencia para destacar la portada */
+            background: linear-gradient(135deg, #ffffff, var(--primary-light));
+            padding: 3.5rem 0 3.8rem;
+        }
+
+        .hero-grid {
+            /* Dos columnas: texto principal y tarjeta lateral */
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-kicker {
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            font-size: 0.7rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-highlight {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #4b5563;
+            max-width: 32rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero-badges {
+            /* Pequeños “chips” con beneficios */
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .hero-badge span.icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            align-items: center;
+        }
+
+        .hero-note {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 0.4rem;
+        }
+
+        /* Tarjeta lateral simulando panel informativo */
+        .hero-card {
+            background: #ffffff;
+            border-radius: 1.1rem;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(209, 213, 219, 0.9);
+        }
+
+        .hero-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-card p {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+
+        .hero-levels {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-level {
+            background: var(--primary-light);
+            border-radius: 0.6rem;
+            padding: 0.6rem 0.7rem;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #166534;
+        }
+
+        .hero-tagline {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-card {
+                margin-top: 1rem;
+            }
+        }
+
+        /* -----------------------------------------
+           SECCIÓN SOBRE LA ACADEMIA
+           ----------------------------------------- */
+
+        .about-grid {
+            /* Dos columnas: texto y caja de destacados */
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .about-text p {
+            margin-bottom: 0.9rem;
+            color: #4b5563;
+        }
+
+        .about-list {
+            margin-top: 0.6rem;
+        }
+
+        .about-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.93rem;
+        }
+
+        .about-tag-box {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1.2rem 1rem;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+            border: 1px solid var(--border-soft);
+        }
+
+        .about-pill {
+            display: inline-block;
+            padding: 0.18rem 0.65rem;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: #166534;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.4rem;
+        }
+
+        .about-tag {
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: #ecfdf3;
+            font-size: 0.75rem;
+            color: #166534;
+            font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* -----------------------------------------
+           SECCIÓN IDIOMAS
+           ----------------------------------------- */
+
+        .languages {
+            background: var(--bg-light);
+        }
+
+        .languages-grid {
+            /* Rejilla de tarjetas de idiomas */
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.4rem;
+        }
+
+        .language-card {
+            background: #ffffff;
+            border-radius: 0.9rem;
+            padding: 1.3rem 1.1rem;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.04);
+        }
+
+        .language-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+            color: #6b7280;
+            margin-bottom: 0.3rem;
+        }
+
+        .language-card h3 {
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .language-card p {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+
+        .language-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.3rem;
+        }
+
+        .language-tag {
+            font-size: 0.72rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: #ecfdf3;
+            color: #166534;
+            font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+            .languages-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* -----------------------------------------
+           SECCIÓN METODOLOGÍA
+           ----------------------------------------- */
+
+        .methodology {
+            background: #ffffff;
+        }
+
+        .methodology-grid {
+            /* Dos columnas: pasos y tarjeta resumen */
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .methodology-steps {
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .methodology-step {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.7rem;
+            align-items: flex-start;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #166534;
+        }
+
+        .step-content h3 {
+            font-size: 0.98rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .step-content p {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .methodology-note {
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-top: 1rem;
+        }
+
+        .methodology-card {
+            background: var(--bg-light);
+            border-radius: 1rem;
+            padding: 1.3rem 1.2rem;
+            border: 1px solid var(--border-soft);
+        }
+
+        .methodology-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .methodology-card ul {
+            margin-top: 0.5rem;
+        }
+
+        .methodology-card li {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 0.35rem;
+        }
+
+        @media (max-width: 900px) {
+            .methodology-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* -----------------------------------------
+           SECCIÓN OPINIONES
+           ----------------------------------------- */
+
+        .opinions {
+            background: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.4rem;
+        }
+
+        .testimonial-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1.2rem 1.1rem;
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--border-soft);
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .testimonial-text {
+            margin-bottom: 0.8rem;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-meta {
+            font-size: 0.78rem;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* -----------------------------------------
+           SECCIÓN FAQ (ACORDEÓN)
+           ----------------------------------------- */
+
+        .faq {
+            background: #ffffff;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-radius: 0.8rem;
+            border: 1px solid var(--border-soft);
+            background: var(--bg-light);
+            margin-bottom: 0.9rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 0.85rem 1rem;
+            font-size: 0.93rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .faq-question span.icon {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            transition: transform 0.2s ease;
+        }
+
+        .faq-question.open span.icon {
+            transform: rotate(90deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 1rem;
+            font-size: 0.9rem;
+            color: #4b5563;
+            transition: max-height 0.25s ease-out, padding-bottom 0.25s ease-out;
+        }
+
+        .faq-answer.open {
+            padding-bottom: 0.85rem;
+        }
+
+        /* -----------------------------------------
+           SECCIÓN CONTACTO
+           ----------------------------------------- */
+
+        .contact {
+            background: var(--bg-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .contact-form {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-soft);
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #374151;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            border-radius: 0.6rem;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 0.7rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.9rem;
+            font-family: inherit;
+            background: #f9fafb;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.35);
+            background: #ffffff;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-success {
+            margin-top: 0.7rem;
+            font-size: 0.9rem;
+            color: #15803d;
+            display: none; /* Se muestra con JavaScript tras enviar el formulario */
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .contact-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-info strong {
+            color: var(--text-main);
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* -----------------------------------------
+           FOOTER
+           ----------------------------------------- */
+
+        footer {
+            background: #020617;
+            color: #e5e7eb;
+            padding: 2rem 0 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-inner h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: #e5e7eb;
+        }
+
+        .footer-inner p,
+        .footer-inner a {
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .footer-nav a {
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* -----------------------------------------
+           CHATBOT FLOTANTE
+           ----------------------------------------- */
+
+        .chatbot-button {
+            /* Botón flotante que abre el widget de chat */
+            position: fixed;
+            right: 1.2rem;
+            bottom: 1.2rem;
+            z-index: 60;
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 0.7rem 1.2rem;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.4);
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .chatbot-button span.icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .chatbot-button:hover {
+            background: #15803d;
+        }
+
+        .chatbot-window {
+            /* Ventana del chatbot estilo widget */
+            position: fixed;
+            right: 1.2rem;
+            bottom: 4.4rem;
+            width: 320px;
+            max-height: 440px;
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(209, 213, 219, 0.9);
+            display: none; /* Se alterna con JavaScript */
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 60;
+        }
+
+        .chatbot-header {
+            background: #022c22;
+            color: #e5e7eb;
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chatbot-header-title {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chatbot-header-title strong {
+            font-size: 0.9rem;
+        }
+
+        .chatbot-header-title span {
+            font-size: 0.78rem;
+            color: #9ca3af;
+        }
+
+        .chatbot-close {
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .chatbot-messages {
+            padding: 0.8rem;
+            flex: 1;
+            overflow-y: auto;
+            background: var(--bg-light);
+        }
+
+        .chatbot-message {
+            max-width: 85%;
+            padding: 0.45rem 0.7rem;
+            border-radius: 0.75rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+        }
+
+        .chatbot-message.user {
+            background: var(--primary);
+            color: #ffffff;
+            margin-left: auto;
+            border-bottom-right-radius: 0.2rem;
+        }
+
+        .chatbot-message.bot {
+            background: #e5f9ed;
+            color: #064e3b;
+            margin-right: auto;
+            border-bottom-left-radius: 0.2rem;
+        }
+
+        .chatbot-input-area {
+            padding: 0.6rem 0.7rem;
+            border-top: 1px solid var(--border-soft);
+            background: #ffffff;
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            border-radius: 999px;
+            border: 1px solid #d1d5db;
+            padding: 0.45rem 0.7rem;
+            font-size: 0.85rem;
+            font-family: inherit;
+        }
+
+        .chatbot-input-area button {
+            border: none;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chatbot-input-area button:hover {
+            background: #15803d;
+        }
+
+        @media (max-width: 500px) {
+            .chatbot-window {
+                right: 0.7rem;
+                left: 0.7rem;
+                width: auto;
+            }
+
+            .chatbot-button {
+                right: 0.7rem;
+                bottom: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===========================================
+         HEADER CON LOGO Y NAVEGACIÓN
+         =========================================== -->
+    <header>
+        <div class="container header-inner">
+            <!-- Logo con imagen proporcionada y texto de la academia -->
+            <a href="#inicio" class="logo">
+                <!-- El archivo de imagen debe llamarse como se indica o ajustarse a tu ruta -->
+                <img src="WhatsApp-Image-2025-12-03-at-5.57.25-PM.jpg" alt="Logo Global Minds – Language Academy">
+                <div class="logo-text">
+                    <span>Global Minds</span>
+                    <span>Language Academy</span>
+                </div>
+            </a>
+
+            <!-- Botón hamburguesa para móviles -->
+            <button class="nav-toggle" aria-label="Abrir menú de navegación">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Navegación principal con enlaces a secciones -->
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobre">Sobre nosotros</a></li>
+                    <li><a href="#idiomas">Idiomas</a></li>
+                    <li><a href="#metodologia">Metodología</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===========================================
+         CONTENIDO PRINCIPAL
+         =========================================== -->
+    <main id="inicio">
+        <!-- ------------------------------
+             SECCIÓN HERO / PORTADA
+             ------------------------------ -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <!-- Columna izquierda: mensaje principal -->
+                <div>
+                    <div class="hero-kicker">Languages open doors</div>
+                    <h1>Domina idiomas, abre tu <span class="hero-highlight">mundo profesional</span>.</h1>
+                    <p class="hero-subtitle">
+                        Global Minds es una academia de idiomas híbrida (online + presencial) pensada para jóvenes
+                        y adultos que quieren comunicarse con seguridad en el trabajo, en la universidad y en sus viajes.
+                    </p>
+
+                    <!-- Beneficios clave representados como “chips” -->
+                    <div class="hero-badges">
+                        <div class="hero-badge">
+                            <span class="icon">✓</span>
+                            Grupos reducidos
+                        </div>
+                        <div class="hero-badge">
+                            <span class="icon">💻</span>
+                            Online &amp; presencial
+                        </div>
+                        <div class="hero-badge">
+                            <span class="icon">🎓</span>
+                            Exam preparation
+                        </div>
+                    </div>
+
+                    <!-- Botones de llamada a la acción -->
+                    <div class="hero-actions">
+                        <a href="#contacto" class="btn-primary">Reserva tu plaza</a>
+                        <button type="button" class="btn-secondary" onclick="document.getElementById('idiomas').scrollIntoView({behavior:'smooth'})">
+                            Ver idiomas disponibles
+                        </button>
+                    </div>
+                    <p class="hero-note">
+                        Evaluación inicial gratuita y asesoría personalizada para encontrar el curso que mejor encaje contigo.
+                    </p>
+                </div>
+
+                <!-- Columna derecha: tarjeta con resumen de niveles y modalidades -->
+                <aside class="hero-card" aria-label="Resumen de niveles y modalidades">
+                    <h3>Clases diseñadas a tu ritmo</h3>
+                    <p>
+                        Combina sesiones en vivo con práctica guiada en nuestro campus virtual. Cambia de modalidad
+                        presencial a online cuando lo necesites, sin perder el hilo de tu grupo.
+                    </p>
+
+                    <div class="hero-levels">
+                        <div class="hero-level">Beginner (A1‑A2)</div>
+                        <div class="hero-level">Intermediate (B1‑B2)</div>
+                        <div class="hero-level">Advanced (C1‑C2)</div>
+                    </div>
+
+                    <p class="hero-tagline">
+                        Ideal para entrevistas, Erasmus, promociones internas o simplemente para disfrutar de hablar
+                        sin miedo en otro idioma.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ------------------------------
+             SECCIÓN SOBRE LA ACADEMIA
+             ------------------------------ -->
+        <section id="sobre">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Sobre Global Minds</h2>
+                    <p>Una academia actual, flexible y cercana para aprender idiomas con confianza.</p>
+                </div>
+
+                <div class="about-grid">
+                    <!-- Texto descriptivo principal -->
+                    <div class="about-text">
+                        <p>
+                            Global Minds es una academia de idiomas para jóvenes y adultos que combina la cercanía de
+                            las clases presenciales con la flexibilidad del entorno online. Nuestro enfoque es
+                            comunicativo: desde el primer día hablas, escuchas y piensas en el idioma que estás
+                            aprendiendo.
+                        </p>
+                        <p>
+                            Nuestros docentes cuentan con experiencia internacional y formación específica en
+                            enseñanza de lenguas. Diseñan sesiones dinámicas con juegos de rol, debates, proyectos y
+                            simulaciones de situaciones reales.
+                        </p>
+                        <p>
+                            Sabemos que compatibilizar estudios, trabajo y vida personal no es fácil. Por eso
+                            ofrecemos horarios amplios y la posibilidad de conectarte a la misma clase de forma
+                            online o presencial según lo que mejor te convenga cada semana.
+                        </p>
+
+                        <!-- Lista de puntos fuertes de la academia -->
+                        <ul class="about-list">
+                            <li>✔ Horarios de mañana, tarde y noche para adaptarnos a tu agenda.</li>
+                            <li>✔ Grupos reducidos para que puedas participar y recibir feedback real.</li>
+                            <li>✔ Seguimiento trimestral de tu progreso con recomendaciones personalizadas.</li>
+                            <li>✔ Campus virtual con materiales, grabaciones y ejercicios interactivos.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Caja lateral con etiquetas y elementos diferenciales -->
+                    <aside class="about-tag-box">
+                        <div class="about-pill">Why Global Minds?</div>
+                        <h3>Aprender idiomas con propósito</h3>
+                        <p>
+                            Diseñamos cada curso pensando en lo que quieres conseguir: aprobar un examen, trabajar
+                            fuera, estudiar en el extranjero o ganar seguridad al hablar.
+                        </p>
+                        <div class="about-tags">
+                            <div class="about-tag">Modelo híbrido</div>
+                            <div class="about-tag">Enfoque comunicativo</div>
+                            <div class="about-tag">Docentes expertos</div>
+                            <div class="about-tag">Campus online</div>
+                            <div class="about-tag">Conversation clubs</div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------
+             SECCIÓN IDIOMAS QUE OFRECEMOS
+             ------------------------------ -->
+        <section id="idiomas" class="languages">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Idiomas que ofrecemos</h2>
+                    <p>Elige el idioma que necesitas y el tipo de curso que mejor encaja con tus objetivos.</p>
+                </div>
+
+                <!-- Tarjetas individuales para cada idioma -->
+                <div class="languages-grid">
+                    <article class="language-card">
+                        <div class="language-label">Inglés</div>
+                        <h3>English for life &amp; work</h3>
+                        <p>
+                            Desde nivel básico hasta avanzado, con especial atención a la conversación, a las reuniones
+                            de trabajo y a las presentaciones en entornos internacionales.
+                        </p>
+                        <div class="language-tags">
+                            <span class="language-tag">Conversación</span>
+                            <span class="language-tag">Business English</span>
+                            <span class="language-tag">Cambridge / IELTS</span>
+                        </div>
+                    </article>
+
+                    <article class="language-card">
+                        <div class="language-label">Francés</div>
+                        <h3>Français académique et pro</h3>
+                        <p>
+                            Ideal para estudios superiores en países francófonos, programas Erasmus y profesionales
+                            que trabajan con clientes en Francia, Bélgica o Canadá.
+                        </p>
+                        <div class="language-tags">
+                            <span class="language-tag">DELF / DALF</span>
+                            <span class="language-tag">Compréhension orale</span>
+                            <span class="language-tag">Ateliers de conversation</span>
+                        </div>
+                    </article>
+
+                    <article class="language-card">
+                        <div class="language-label">Alemán</div>
+                        <h3>Deutsch im Beruf</h3>
+                        <p>
+                            Cursos centrados en la vida laboral y académica en países de habla alemana, con
+                            simulaciones de entrevistas, reuniones y situaciones del día a día.
+                        </p>
+                        <div class="language-tags">
+                            <span class="language-tag">Goethe exams</span>
+                            <span class="language-tag">Vocabulario laboral</span>
+                            <span class="language-tag">Role‑plays</span>
+                        </div>
+                    </article>
+
+                    <article class="language-card">
+                        <div class="language-label">Italiano</div>
+                        <h3>Italiano con cultura</h3>
+                        <p>
+                            Clases dinámicas que integran gastronomía, cine y viajes para que aprendas a comunicarte
+                            mientras te acercas a la cultura italiana.
+                        </p>
+                        <div class="language-tags">
+                            <span class="language-tag">Conversación</span>
+                            <span class="language-tag">Exámenes oficiales</span>
+                        </div>
+                    </article>
+
+                    <article class="language-card">
+                        <div class="language-label">Español</div>
+                        <h3>Spanish for foreigners</h3>
+                        <p>
+                            Programas intensivos y extensivos para estudiantes internacionales que quieren vivir,
+                            estudiar o trabajar en países hispanohablantes y comunicarse con naturalidad.
+                        </p>
+                        <div class="language-tags">
+                            <span class="language-tag">DELE</span>
+                            <span class="language-tag">Survival Spanish</span>
+                            <span class="language-tag">Intercambios lingüísticos</span>
+                        </div>
+                    </article>
+
+                    <article class="language-card">
+                        <div class="language-label">Otros idiomas</div>
+                        <h3>Más opciones, más oportunidades</h3>
+                        <p>
+                            Organizamos grupos bajo demanda para portugués y otros idiomas. Cuéntanos qué necesitas y
+                            diseñamos un plan a medida para ti o para tu empresa.
+                        </p>
+                        <div class="language-tags">
+                            <span class="language-tag">Clases 1‑a‑1</span>
+                            <span class="language-tag">Cursos in‑company</span>
+                            <span class="language-tag">Programas a medida</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------
+             SECCIÓN METODOLOGÍA
+             ------------------------------ -->
+        <section id="metodologia" class="methodology">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nuestra metodología</h2>
+                    <p>Clases en vivo, enfoque comunicativo y seguimiento real de tu progreso.</p>
+                </div>
+
+                <div class="methodology-grid">
+                    <!-- Columna de pasos numerados -->
+                    <div>
+                        <div class="methodology-steps">
+                            <div class="methodology-step">
+                                <div class="step-icon">1</div>
+                                <div class="step-content">
+                                    <h3>Evaluación inicial y objetivos</h3>
+                                    <p>
+                                        Realizamos una prueba de nivel y una breve entrevista para conocer tu punto de
+                                        partida, tu contexto y tus metas en el idioma.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="methodology-step">
+                                <div class="step-icon">2</div>
+                                <div class="step-content">
+                                    <h3>Clases en vivo: online o presenciales</h3>
+                                    <p>
+                                        Puedes asistir a nuestras aulas físicas o conectarte por videoconferencia
+                                        interactiva. El grupo es el mismo, solo cambia desde dónde te conectas.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="methodology-step">
+                                <div class="step-icon">3</div>
+                                <div class="step-content">
+                                    <h3>Enfoque comunicativo 100%</h3>
+                                    <p>
+                                        Centramos las sesiones en tareas reales: reuniones, presentaciones, correos,
+                                        llamadas y situaciones de estudio o de viaje.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="methodology-step">
+                                <div class="step-icon">4</div>
+                                <div class="step-content">
+                                    <h3>Campus virtual y práctica autónoma</h3>
+                                    <p>
+                                        Entre clase y clase tendrás acceso a actividades interactivas, vídeos y
+                                        recursos adicionales para reforzar lo trabajado en directo.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="methodology-step">
+                                <div class="step-icon">5</div>
+                                <div class="step-content">
+                                    <h3>Seguimiento y feedback continuo</h3>
+                                    <p>
+                                        Cada trimestre revisamos contigo tu progreso y te damos recomendaciones
+                                        concretas para seguir avanzando hacia tu objetivo.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="methodology-note">
+                            Esta metodología se adapta tanto a quienes necesitan un título oficial como a quienes
+                            buscan ganar fluidez para la vida diaria o su carrera profesional.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta con resumen de características de las clases -->
+                    <aside class="methodology-card">
+                        <h3>Así son nuestras clases</h3>
+                        <ul>
+                            <li>• Sesiones en vivo de 60‑90 minutos con actividades dinámicas.</li>
+                            <li>• Grupos de máximo 8‑10 estudiantes para favorecer la participación.</li>
+                            <li>• Materiales actuales y ejemplos reales de entornos académicos y laborales.</li>
+                            <li>• Grabaciones disponibles para que puedas repasar si no has podido asistir.</li>
+                            <li>• Talleres extra de pronunciación, conversación y simulacros de examen.</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------
+             SECCIÓN OPINIONES DE ALUMNOS
+             ------------------------------ -->
+        <section id="opiniones" class="opinions">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Opiniones de nuestros estudiantes</h2>
+                    <p>Personas reales que ya están usando sus nuevos idiomas en el día a día.</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <article class="testimonial-card">
+                        <p class="testimonial-text">
+                            “Gracias a Global Minds he pasado de evitar las videollamadas en inglés a liderar
+                            reuniones con clientes internacionales. La flexibilidad online/presencial ha sido clave.”
+                        </p>
+                        <div class="testimonial-name">Laura Sánchez</div>
+                        <div class="testimonial-meta">Inglés B2 · Marketing digital</div>
+                    </article>
+
+                    <article class="testimonial-card">
+                        <p class="testimonial-text">
+                            “Trabajo a turnos en un hospital y necesitaba un horario que fuese cambiando. Poder elegir
+                            cada semana si ir a clase o conectarme online me ha permitido mantener el ritmo.”
+                        </p>
+                        <div class="testimonial-name">Carlos Romero</div>
+                        <div class="testimonial-meta">Francés B1 · Profesional sanitario</div>
+                    </article>
+
+                    <article class="testimonial-card">
+                        <p class="testimonial-text">
+                            “El enfoque práctico de las clases de alemán me ayudó a preparar entrevistas de trabajo
+                            en Berlín. Siento que lo que practicamos en clase es exactamente lo que luego uso allí.”
+                        </p>
+                        <div class="testimonial-name">Marta Klein</div>
+                        <div class="testimonial-meta">Alemán B2 · Ingeniería de software</div>
+                    </article>
+
+                    <article class="testimonial-card">
+                        <p class="testimonial-text">
+                            “Soy estudiante Erasmus y el curso de Spanish for foreigners me ha dado la seguridad para
+                            participar en clase y hacer presentaciones en la universidad.”
+                        </p>
+                        <div class="testimonial-name">James Patel</div>
+                        <div class="testimonial-meta">Español B1 · Estudiante Erasmus</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------
+             SECCIÓN FAQ (PREGUNTAS FRECUENTES)
+             ------------------------------ -->
+        <section id="faq" class="faq">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Preguntas frecuentes (FAQ)</h2>
+                    <p>Resolvemos las dudas más habituales sobre nuestros cursos y la modalidad híbrida.</p>
+                </div>
+
+                <!-- Lista de FAQs con efecto acordeón -->
+                <div class="faq-list">
+                    <article class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>¿Cuál es la duración de los cursos?</span>
+                            <span class="icon">›</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Ofrecemos cursos extensivos de 3 a 9 meses y cursos intensivos de 4 a 8 semanas.
+                                Durante la entrevista inicial te ayudamos a elegir el formato que mejor se adapta a
+                                tu situación.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>¿Qué niveles de idioma trabajáis?</span>
+                            <span class="icon">›</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Trabajamos todos los niveles del Marco Común Europeo (A1‑C2). Si no tienes claro cuál
+                                es tu nivel actual, puedes realizar nuestra prueba de nivel gratuita antes de
+                                matricularte.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>¿Recibiré algún certificado al terminar?</span>
+                            <span class="icon">›</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Al finalizar obtendrás un certificado interno de Global Minds con tu nivel estimado y
+                                las horas cursadas. Además, ofrecemos cursos y simulacros específicos para exámenes
+                                oficiales como Cambridge, IELTS, DELF, DALF, Goethe o DELE.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>¿Puedo combinar clases online y presenciales?</span>
+                            <span class="icon">›</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Sí. Nuestro modelo es híbrido por diseño. Puedes asistir a clase de forma presencial o
+                                conectarte online según tu disponibilidad, siempre que avises con antelación para
+                                organizar la plaza en aula.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>¿De cuántas personas son los grupos?</span>
+                            <span class="icon">›</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Los grupos son reducidos, normalmente entre 6 y 8 estudiantes, con un máximo de 10. De
+                                esta forma garantizamos que puedas hablar en cada sesión y recibir feedback frecuente.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>¿Qué necesito para participar en las clases online?</span>
+                            <span class="icon">›</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Solo necesitas un ordenador, tablet o móvil con buena conexión a Internet, unos
+                                auriculares y una cuenta de correo electrónico. Te enviaremos el enlace y una breve
+                                guía para unirte a la clase en pocos clics.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------
+             SECCIÓN CONTACTO
+             ------------------------------ -->
+        <section id="contacto" class="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Contacto</h2>
+                    <p>Cuéntanos tu objetivo y te ayudaremos a elegir el curso y la modalidad ideales para ti.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Formulario de contacto (simulado con JS) -->
+                    <form class="contact-form" id="contact-form">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre">
+
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" required placeholder="tunombre@ejemplo.com">
+
+                        <label for="idioma">Idioma de interés</label>
+                        <select id="idioma" name="idioma" required>
+                            <option value="">Selecciona un idioma</option>
+                            <option value="ingles">Inglés</option>
+                            <option value="frances">Francés</option>
+                            <option value="aleman">Alemán</option>
+                            <option value="italiano">Italiano</option>
+                            <option value="espanol">Español para extranjeros</option>
+                            <option value="otros">Otros / No estoy seguro</option>
+                        </select>
+
+                        <label for="nivel">Nivel aproximado</label>
+                        <select id="nivel" name="nivel" required>
+                            <option value="">Selecciona tu nivel</option>
+                            <option value="a1">A1 · Principiante absoluto</option>
+                            <option value="a2">A2 · Básico</option>
+                            <option value="b1">B1 · Intermedio</option>
+                            <option value="b2">B2 · Intermedio alto</option>
+                            <option value="c1">C1 · Avanzado</option>
+                            <option value="c2">C2 · Competente</option>
+                            <option value="ns">No lo sé</option>
+                        </select>
+
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos tu objetivo, horarios y cualquier duda que tengas."></textarea>
+
+                        <button type="submit" class="btn-primary">Quiero más información</button>
+
+                        <!-- Mensaje de confirmación que se activa con JavaScript -->
+                        <div class="contact-success" id="contact-success">
+                            Gracias, hemos recibido tu consulta. Te responderemos muy pronto en tu correo electrónico.
+                        </div>
+                    </form>
+
+                    <!-- Columna con datos de contacto ficticios -->
+                    <aside class="contact-info">
+                        <h3>Visítanos o escríbenos</h3>
+                        <p>
+                            <strong>Dirección física</strong><br>
+                            Global Minds – Language Academy<br>
+                            Calle de los Idiomas 27, 3ºB<br>
+                            28000 Madrid, España
+                        </p>
+                        <p>
+                            <strong>Correo electrónico</strong><br>
+                            <a href="mailto:info@globalminds.com">info@globalminds.com</a>
+                        </p>
+                        <p>
+                            <strong>Teléfono</strong><br>
+                            <a href="tel:+34910000000">+34 910 000 000</a>
+                        </p>
+                        <p>
+                            <strong>Horario de atención</strong><br>
+                            Lunes a viernes: 10:00–14:00 y 16:00–21:00<br>
+                            Sábados: 10:00–14:00 (solo atención online)
+                        </p>
+                        <p>
+                            También puedes agendar una videollamada de orientación gratuita para resolver todas tus
+                            dudas sobre niveles, exámenes oficiales y la modalidad híbrida.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===========================================
+         FOOTER
+         =========================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <h4>Global Minds – Language Academy</h4>
+                    <p>
+                        Academia de idiomas híbrida en Madrid con programas online y presenciales para jóvenes y
+                        adultos que quieren usar el idioma en la vida real.
+                    </p>
+                </div>
+                <div>
+                    <h4>Enlaces rápidos</h4>
+                    <nav class="footer-nav" aria-label="Navegación secundaria del pie de página">
+                        <a href="#inicio">Inicio</a>
+                        <a href="#sobre">Sobre nosotros</a>
+                        <a href="#idiomas">Idiomas</a>
+                        <a href="#metodologia">Metodología</a>
+                        <a href="#opiniones">Opiniones</a>
+                        <a href="#faq">FAQ</a>
+                        <a href="#contacto">Contacto</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © <span id="year"></span> Global Minds – Language Academy. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===========================================
+         WIDGET DE CHATBOT SIMULADO
+         =========================================== -->
+
+    <!-- Botón flotante que abre y cierra el chatbot -->
+    <button class="chatbot-button" type="button" id="chatbot-toggle">
+        <span class="icon">💬</span>
+        Chatbot Global Minds
+    </button>
+
+    <!-- Ventana del chatbot con área de mensajes y formulario -->
+    <section class="chatbot-window" id="chatbot-window" aria-label="Chatbot Global Minds">
+        <header class="chatbot-header">
+            <div class="chatbot-header-title">
+                <strong>Chatbot Global Minds</strong>
+                <span>Prototipo informativo (no responde en tiempo real)</span>
+            </div>
+            <!-- Botón para cerrar la ventana del chatbot -->
+            <button class="chatbot-close" type="button" id="chatbot-close" aria-label="Cerrar chatbot">×</button>
+        </header>
+
+        <!-- Área donde se muestran los mensajes del usuario y del bot -->
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="chatbot-message bot">
+                Hola, soy el chatbot de Global Minds. En este prototipo no puedo responder en tiempo real, pero estaré encantado de registrar tu mensaje.
+            </div>
+        </div>
+
+        <!-- Formulario sencillo de entrada de texto para el chat -->
+        <form class="chatbot-input-area" id="chatbot-form">
+            <input type="text" id="chatbot-input" placeholder="Escribe tu mensaje aquí..." autocomplete="off">
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <!-- ===========================================
+         BLOQUE ÚNICO DE JAVASCRIPT
+         =========================================== -->
+    <script>
+        // ----------------------------------------------------
+        // Scroll suave para enlaces internos del menú
+        // ----------------------------------------------------
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.length > 1) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // ----------------------------------------------------
+        // Menú hamburguesa para dispositivos móviles
+        // ----------------------------------------------------
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', function () {
+                navLinks.classList.toggle('open');
+            });
+
+            // Cerrar el menú cuando se selecciona una opción (en móvil)
+            navLinks.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    navLinks.classList.remove('open');
+                });
+            });
+        }
+
+        // ----------------------------------------------------
+        // Lógica del formulario de contacto (simulado)
+        // ----------------------------------------------------
+        const contactForm = document.getElementById('contact-form');
+        const contactSuccess = document.getElementById('contact-success');
+
+        if (contactForm && contactSuccess) {
+            contactForm.addEventListener('submit', function (event) {
+                // Impide el envío real del formulario al servidor
+                event.preventDefault();
+
+                // Muestra el mensaje de confirmación
+                contactSuccess.style.display = 'block';
+
+                // Opcional: limpiar campos del formulario
+                contactForm.reset();
+            });
+        }
+
+        // ----------------------------------------------------
+        // Acordeón de preguntas frecuentes (FAQ)
+        // ----------------------------------------------------
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(function (button) {
+            button.addEventListener('click', function () {
+                const answer = this.nextElementSibling;
+                const isOpen = answer.classList.contains('open');
+
+                if (isOpen) {
+                    // Cierra la respuesta
+                    answer.style.maxHeight = null;
+                    answer.classList.remove('open');
+                    this.classList.remove('open');
+                } else {
+                    // Abre la respuesta, ajustando la altura al contenido
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    answer.classList.add('open');
+                    this.classList.add('open');
+                }
+            });
+        });
+
+        // ----------------------------------------------------
+        // Chatbot simulado: mensajes y respuesta fija
+        // ----------------------------------------------------
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatbotForm = document.getElementById('chatbot-form');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+
+        // Mensaje fijo que enviará el chatbot en cada interacción
+        const chatbotReply =
+            'Hola, soy el chatbot de Global Minds. En este prototipo no puedo responder en tiempo real, pero puedes escribirnos a info@globalminds.com y te ayudaremos encantados.';
+
+        // Función para alternar la visibilidad de la ventana del chatbot
+        function toggleChatbot() {
+            if (!chatbotWindow) return;
+            const isVisible = chatbotWindow.style.display === 'flex';
+            chatbotWindow.style.display = isVisible ? 'none' : 'flex';
+        }
+
+        if (chatbotToggle) {
+            chatbotToggle.addEventListener('click', toggleChatbot);
+        }
+
+        if (chatbotClose) {
+            chatbotClose.addEventListener('click', function () {
+                chatbotWindow.style.display = 'none';
+            });
+        }
+
+        // Función auxiliar para añadir mensajes al área de chat
+        function addChatMessage(text, sender) {
+            if (!chatbotMessages) return;
+            const messageEl = document.createElement('div');
+            messageEl.classList.add('chatbot-message', sender);
+            messageEl.textContent = text;
+            chatbotMessages.appendChild(messageEl);
+
+            // Desplaza el scroll hasta el último mensaje
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        if (chatbotForm && chatbotInput) {
+            chatbotForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                const userText = chatbotInput.value.trim();
+                if (!userText) return;
+
+                // 1. Añadir el mensaje del usuario
+                addChatMessage(userText, 'user');
+
+                // 2. Limpiar el campo de texto
+                chatbotInput.value = '';
+
+                // 3. Simular un pequeño tiempo de "pensando"
+                setTimeout(function () {
+                    addChatMessage(chatbotReply, 'bot');
+                }, 500);
+            });
+        }
+
+        // ----------------------------------------------------
+        // Año actual automático en el footer
+        // ----------------------------------------------------
+        const yearSpan = document.getElementById('year');
+        if (yearSpan) {
+            yearSpan.textContent = new Date().getFullYear();
+        }
+    </script>
+</body>
+</html>
